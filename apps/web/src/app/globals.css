@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --matrix-brand-deep: #0F3D3E;
+  --matrix-primary: #0F766E;
+  --matrix-primary-fg: #FFFFFF;
+  --matrix-accent: #0EA5A4;
+  --matrix-mint: #14B8A6;
+  --matrix-soft: #F0FDFA;
+  --matrix-pale: #CCFBF1;
+  --matrix-background: #F8FAFC;
+  --matrix-surface: #FFFFFF;
+  --matrix-surface-elevated: #FFFFFF;
+  --matrix-text: #0F172A;
+  --matrix-muted: #64748B;
+  --matrix-border: #E2E8F0;
+}
+
+.dark {
+  --matrix-brand-deep: #0F3D3E;
+  --matrix-primary: #2DD4BF;
+  --matrix-primary-fg: #0B1F22;
+  --matrix-accent: #5EEAD4;
+  --matrix-mint: #2DD4BF;
+  --matrix-soft: #102B2D;
+  --matrix-pale: #163638;
+  --matrix-background: #0B1F22;
+  --matrix-surface: #102B2D;
+  --matrix-surface-elevated: #163638;
+  --matrix-text: #F0FDFA;
+  --matrix-muted: #A7C4C2;
+  --matrix-border: #285052;
+}
+
+body {
+  background-color: var(--matrix-background);
+  color: var(--matrix-text);
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+.matrix-bg-layer {
+  contain: strict;
+}
+
+.matrix-dot-grid {
+  background-image: radial-gradient(rgba(15, 118, 110, 0.11) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0.9) 12%, transparent 72%);
+  mask-image: radial-gradient(ellipse at 50% 42%, rgba(0, 0, 0, 0.9) 12%, transparent 72%);
+}
+
+.dark .matrix-dot-grid {
+  background-image: radial-gradient(rgba(45, 212, 191, 0.14) 1px, transparent 1px);
+}
+
+@keyframes matrixAmbientFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(10px, -8px, 0) scale(1.025);
+  }
+}
+
+@keyframes matrixParticleDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.24;
+  }
+  50% {
+    transform: translate3d(6px, -10px, 0);
+    opacity: 0.5;
+  }
+}
+
+@keyframes matrixCardEnter {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.matrix-ambient-a {
+  animation: matrixAmbientFloat 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.matrix-ambient-b {
+  animation: matrixAmbientFloat 32s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+.matrix-particle {
+  animation: matrixParticleDrift 24s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.matrix-card-enter {
+  animation: matrixCardEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .matrix-ambient-a,
+  .matrix-ambient-b,
+  .matrix-particle,
+  .matrix-card-enter {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
