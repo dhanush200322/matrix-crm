@@ -1,15 +1,9 @@
 import { z } from 'zod';
-
-const optionalString = z
-  .string()
-  .optional()
-  .transform((v) => (v === '' ? undefined : v));
-
-const optionalUrl = z
-  .string()
-  .optional()
-  .transform((v) => (v === '' ? undefined : v))
-  .pipe(z.string().url().optional());
+import {
+  optionalNonSuperuserPostgresUrl,
+  optionalString,
+  redisUrlSchema,
+} from '@matrix-crm/validation';
 
 const aiWorkerEnvSchema = z
   .object({
@@ -17,8 +11,8 @@ const aiWorkerEnvSchema = z
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('debug'),
 
     // Database & Redis
-    DATABASE_URL: optionalUrl,
-    REDIS_URL: z.string().url('REDIS_URL must be a valid URL').default('redis://localhost:6379'),
+    DATABASE_URL: optionalNonSuperuserPostgresUrl,
+    REDIS_URL: redisUrlSchema.default('redis://localhost:6379'),
 
     // Gemini AI
     GEMINI_API_KEY: optionalString,

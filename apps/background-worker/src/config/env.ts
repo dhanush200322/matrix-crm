@@ -1,34 +1,24 @@
 import { z } from 'zod';
-
-const optionalString = z
-  .string()
-  .optional()
-  .transform((v) => (v === '' ? undefined : v));
-
-const optionalUrl = z
-  .string()
-  .optional()
-  .transform((v) => (v === '' ? undefined : v))
-  .pipe(z.string().url().optional());
-
-const optionalEmail = z
-  .string()
-  .optional()
-  .transform((v) => (v === '' ? undefined : v))
-  .pipe(z.string().email().optional());
+import {
+  optionalFromEmail,
+  optionalNonSuperuserPostgresUrl,
+  optionalString,
+  redisUrlSchema,
+} from '@matrix-crm/validation';
 
 const backgroundWorkerEnvSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('debug'),
+    WEB_URL: z.string().url('WEB_URL must be a valid URL').default('http://localhost:3000'),
 
     // Database & Redis (BullMQ)
-    DATABASE_URL: optionalUrl,
-    REDIS_URL: z.string().url('REDIS_URL must be a valid URL').default('redis://localhost:6379'),
+    DATABASE_URL: optionalNonSuperuserPostgresUrl,
+    REDIS_URL: redisUrlSchema.default('redis://localhost:6379'),
 
     // Resend Email
     RESEND_API_KEY: optionalString,
-    RESEND_FROM_EMAIL: optionalEmail,
+    RESEND_FROM_EMAIL: optionalFromEmail,
 
     // Object Storage (S3 / MinIO)
     S3_ENDPOINT: z.string().url('S3_ENDPOINT must be a valid URL').default('http://localhost:9000'),

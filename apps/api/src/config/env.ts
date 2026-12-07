@@ -1,21 +1,10 @@
 import { z } from 'zod';
-
-const optionalString = z
-  .string()
-  .optional()
-  .transform((v) => (v === '' ? undefined : v));
-
-const optionalUrl = z
-  .string()
-  .optional()
-  .transform((v) => (v === '' ? undefined : v))
-  .pipe(z.string().url().optional());
-
-const optionalEmail = z
-  .string()
-  .optional()
-  .transform((v) => (v === '' ? undefined : v))
-  .pipe(z.string().email().optional());
+import {
+  optionalFromEmail,
+  optionalNonSuperuserPostgresUrl,
+  optionalString,
+  redisUrlSchema,
+} from '@matrix-crm/validation';
 
 const apiEnvSchema = z
   .object({
@@ -24,12 +13,12 @@ const apiEnvSchema = z
     WEB_URL: z.string().url('WEB_URL must be a valid URL').default('http://localhost:3000'),
 
     // Database
-    DATABASE_URL: optionalUrl,
-    DIRECT_URL: optionalUrl,
+    DATABASE_URL: optionalNonSuperuserPostgresUrl,
+    DIRECT_URL: optionalNonSuperuserPostgresUrl,
     DATABASE_POOL_SIZE: z.coerce.number().int().min(1).max(100).default(10),
 
     // Redis
-    REDIS_URL: z.string().url('REDIS_URL must be a valid URL').default('redis://localhost:6379'),
+    REDIS_URL: redisUrlSchema.default('redis://localhost:6379'),
 
     // Google Auth
     GOOGLE_CLIENT_ID: optionalString,
@@ -39,7 +28,7 @@ const apiEnvSchema = z
 
     // Resend Email
     RESEND_API_KEY: optionalString,
-    RESEND_FROM_EMAIL: optionalEmail,
+    RESEND_FROM_EMAIL: optionalFromEmail,
     RESEND_WEBHOOK_SECRET: optionalString,
 
     // Object Storage (S3 / MinIO)
